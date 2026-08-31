@@ -31,6 +31,12 @@ SECTIONS = {
     'Alsactl output': 'Alsactl',
     'All Loaded Modules': 'AllModules',
     'Sysfs Files': 'Sysfs',
+    'Sysfs card info': 'SysfsCard',
+    'Sysfs ctl-led info': 'SysfsCtlLed',
+    'ACPI SoundWire Device Status Information': 'AcpiSoundWire',
+    'AC97 Codec information': 'Ac97Codec',
+    'USB Descriptors': 'UsbDescriptors',
+    'USB Stream information': 'UsbStream',
     'ALSA/HDA dmesg': 'Dmesg',
     'Packages installed': 'Packages'
 }
@@ -225,7 +231,12 @@ class AlsaInfoAmixer:
         self.text = text
         blocks = text.split('!!--')
         r1 = r".*--Mixer controls for card (?P<card>\w+) \[(?P<id>.*)\]\n\nCard hw:.*\n[ \t]*Mixer name[ \t]*: '(?P<mixername>.*)'\n[ \t]*Components[ \t]*: '(?P<components>.*)'\n"
-        r2 = r".*--Mixer controls for card (?P<id>.*)\n\nCard hw:(?P<card>\w+).*\n[ \t]*Mixer name[ \t]*: '(?P<mixername>.*)'\n[ \t]*Components[ \t]*: '(?P<components>.*)'\n"
+        # amixer names the control device it opened, and which name that is
+        # depends on how alsa-info.sh addressed the card. Current versions pass
+        # the card id (`amixer -c PineNote info`) and alsa-lib answers
+        # "Card sysdefault:0"; older dumps in configs/ say "Card hw:0". Accept
+        # any device prefix and take the card index that follows it.
+        r2 = r".*--Mixer controls for card (?P<id>.*)\n\nCard [^\s:]+:(?P<card>\d+).*\n[ \t]*Mixer name[ \t]*: '(?P<mixername>.*)'\n[ \t]*Components[ \t]*: '(?P<components>.*)'\n"
         for block in blocks:
             if not block:
                 continue
@@ -264,6 +275,42 @@ class AlsaInfoAllModules:
         self.text = text
 
 class AlsaInfoSysfs:
+
+    def __init__(self, parent, text):
+        self.parent = parent
+        self.text = text
+
+class AlsaInfoSysfsCard:
+
+    def __init__(self, parent, text):
+        self.parent = parent
+        self.text = text
+
+class AlsaInfoSysfsCtlLed:
+
+    def __init__(self, parent, text):
+        self.parent = parent
+        self.text = text
+
+class AlsaInfoAcpiSoundWire:
+
+    def __init__(self, parent, text):
+        self.parent = parent
+        self.text = text
+
+class AlsaInfoAc97Codec:
+
+    def __init__(self, parent, text):
+        self.parent = parent
+        self.text = text
+
+class AlsaInfoUsbDescriptors:
+
+    def __init__(self, parent, text):
+        self.parent = parent
+        self.text = text
+
+class AlsaInfoUsbStream:
 
     def __init__(self, parent, text):
         self.parent = parent
