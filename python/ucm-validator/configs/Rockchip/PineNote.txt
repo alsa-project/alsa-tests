@@ -1,0 +1,400 @@
+name=user&type=33&description=/tmp/alsa-info.txt&expiry=&s=Submit+Post&content=
+!!################################
+!!ALSA Information Script v 0.5.4
+!!################################
+
+!!Script ran on: Mon Aug 31 06:53:34 UTC 2026
+
+
+!!Linux Distribution
+!!------------------
+
+Debian GNU/Linux trixie/sid 
+ \l PRETTY_NAME="Debian GNU/Linux trixie/sid" NAME="Debian GNU/Linux" ID=debian HOME_URL="https://www.debian.org/" SUPPORT_URL="https://www.debian.org/support" BUG_REPORT_URL="https://bugs.debian.org/" git@github.com:PNDeb/pinenote-debian-image.git 14d3043 only-factory-build: * reinstall u-boot files from shipped files upon first boot this is required to fix issues with the factory Windows flashing tools
+
+
+!!DMI Information
+!!---------------
+
+Manufacturer:      
+Product Name:      
+Product Version:   
+Firmware Version:  
+System SKU:        
+Board Vendor:      
+Board Name:        
+
+
+!!ACPI Device Status Information
+!!---------------
+
+
+
+!!ACPI SoundWire Device Status Information
+!!---------------
+
+
+
+!!Kernel Information
+!!------------------
+
+Kernel release:    #1 SMP Tue Jan 28 17:04:28 CST 2025
+Operating System:  GNU/Linux
+Architecture:      aarch64
+Processor:         unknown
+SMP Enabled:       No
+
+
+!!ALSA Version
+!!------------
+
+Driver version:     k6.12.11-pinenote-202501281646-00249-g211ba27556cc
+Library version:    1.2.14
+Utilities version:  1.2.14
+
+
+!!Loaded ALSA modules
+!!-------------------
+
+snd_soc_simple_card (card 0)
+
+
+!!Sound Servers on this system
+!!----------------------------
+
+
+!!Soundcards recognised by ALSA
+!!-----------------------------
+
+ 0 [PineNote       ]: simple-card - PineNote
+                      PineNote
+
+
+!!Modprobe options (Sound related)
+!!--------------------------------
+
+snd_pcsp: index=-2
+snd_atiixp_modem: index=-2
+snd_intel8x0m: index=-2
+snd_via82xx_modem: index=-2
+
+
+!!Loaded sound module options
+!!---------------------------
+
+!!Module: snd_soc_simple_card
+-ne 	
+* : 
+
+
+!!Sysfs card info
+!!---------------
+
+!!Card: /sys/class/sound/card0
+Driver: /sys/bus/platform/drivers/asoc-simple-card
+Tree:
+	/sys/class/sound/card0
+	|-- controlC0
+	|   |-- dev
+	|   |-- device -> ../../card0
+	|   |-- power
+	|   |-- subsystem -> ../../../../../../class/sound
+	|   `-- uevent
+	|-- device -> ../../../sound
+	|-- id
+	|-- number
+	|-- pcmC0D0c
+	|   |-- dev
+	|   |-- device -> ../../card0
+	|   |-- pcm_class
+	|   |-- power
+	|   |-- subsystem -> ../../../../../../class/sound
+	|   `-- uevent
+	|-- pcmC0D0p
+	|   |-- dev
+	|   |-- device -> ../../card0
+	|   |-- pcm_class
+	|   |-- power
+	|   |-- subsystem -> ../../../../../../class/sound
+	|   `-- uevent
+	|-- pcmC0D1c
+	|   |-- dev
+	|   |-- device -> ../../card0
+	|   |-- pcm_class
+	|   |-- power
+	|   |-- subsystem -> ../../../../../../class/sound
+	|   `-- uevent
+	|-- power
+	|   |-- async
+	|   |-- autosuspend_delay_ms
+	|   |-- control
+	|   |-- runtime_active_kids
+	|   |-- runtime_active_time
+	|   |-- runtime_enabled
+	|   |-- runtime_status
+	|   |-- runtime_suspended_time
+	|   `-- runtime_usage
+	|-- subsystem -> ../../../../../class/sound
+	`-- uevent
+
+
+!!ALSA Device nodes
+!!-----------------
+
+crw-rw----+ 1 root audio 116,  5 Aug 30 01:18 /dev/snd/controlC0
+crw-rw----+ 1 root audio 116,  3 Aug 30 01:18 /dev/snd/pcmC0D0c
+crw-rw----+ 1 root audio 116,  2 Aug 30 01:18 /dev/snd/pcmC0D0p
+crw-rw----+ 1 root audio 116,  4 Aug 30 01:18 /dev/snd/pcmC0D1c
+crw-rw----+ 1 root audio 116, 33 Aug 30 01:18 /dev/snd/timer
+
+/dev/snd/by-path:
+total 0
+drwxr-xr-x 2 root root  60 Aug 30 01:18 .
+drwxr-xr-x 3 root root 160 Aug 30 01:18 ..
+lrwxrwxrwx 1 root root  12 Aug 30 01:18 platform-sound -> ../controlC0
+
+
+!!Aplay/Arecord output
+!!--------------------
+
+APLAY
+
+**** List of PLAYBACK Hardware Devices ****
+card 0: PineNote [PineNote], device 0: fe410000.i2s-rk817-hifi rk817-hifi-0 [fe410000.i2s-rk817-hifi rk817-hifi-0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+
+ARECORD
+
+**** List of CAPTURE Hardware Devices ****
+card 0: PineNote [PineNote], device 0: fe410000.i2s-rk817-hifi rk817-hifi-0 [fe410000.i2s-rk817-hifi rk817-hifi-0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: PineNote [PineNote], device 1: fe440000.pdm-dmic-hifi dmic-hifi-1 [fe440000.pdm-dmic-hifi dmic-hifi-1]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+
+!!Amixer output
+!!-------------
+
+!!-------Mixer controls for card PineNote
+
+Card sysdefault:0 'PineNote'/'PineNote'
+  Mixer name	: ''
+  Components	: ''
+  Controls      : 5
+  Simple ctrls  : 4
+Simple mixer control 'Master',0
+  Capabilities: pvolume cvolume
+  Playback channels: Front Left - Front Right
+  Capture channels: Front Left - Front Right
+  Limits: Playback 0 - 255 Capture 0 - 255
+  Front Left: Playback 217 [85%] [-14.16dB] Capture 255 [100%] [0.00dB]
+  Front Right: Playback 217 [85%] [-14.16dB] Capture 255 [100%] [0.00dB]
+Simple mixer control 'Mic Capture Gain',0
+  Capabilities: volume
+  Playback channels: Front Left - Front Right
+  Capture channels: Front Left - Front Right
+  Limits: 0 - 15
+  Front Left: 15 [100%] [27.00dB]
+  Front Right: 15 [100%] [27.00dB]
+Simple mixer control 'Playback Mux',0
+  Capabilities: enum
+  Items: 'HP' 'SPK'
+  Item0: 'HP'
+Simple mixer control 'Internal Speakers',0
+  Capabilities: pswitch pswitch-joined
+  Playback channels: Mono
+  Mono: Playback [on]
+
+
+!!Alsactl output
+!!--------------
+
+--startcollapse--
+state.PineNote {
+	control.1 {
+		iface MIXER
+		name 'Master Playback Volume'
+		value.0 217
+		value.1 217
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 255'
+			dbmin -9500
+			dbmax 0
+			dbvalue.0 -1416
+			dbvalue.1 -1416
+		}
+	}
+	control.2 {
+		iface MIXER
+		name 'Master Capture Volume'
+		value.0 255
+		value.1 255
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 255'
+			dbmin -9500
+			dbmax 0
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+	control.3 {
+		iface MIXER
+		name 'Mic Capture Gain'
+		value.0 15
+		value.1 15
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 15'
+			dbmin -1800
+			dbmax 2700
+			dbvalue.0 2700
+			dbvalue.1 2700
+		}
+	}
+	control.4 {
+		iface MIXER
+		name 'Internal Speakers Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.5 {
+		iface MIXER
+		name 'Playback Mux'
+		value HP
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 HP
+			item.1 SPK
+		}
+	}
+}
+--endcollapse--
+
+
+!!All Loaded Modules
+!!------------------
+
+adc_keys
+aes_ce_blk
+aes_ce_cipher
+af_alg
+algif_hash
+algif_skcipher
+bluetooth
+bnep
+brcmfmac
+brcmfmac_wcc
+brcmutil
+btbcm
+cfg80211
+crc_itu_t
+cyttsp5
+drm
+drm_display_helper
+drm_dma_helper
+drm_epd_helper
+drm_kms_helper
+drm_panel_orientation_quirks
+drm_shmem_helper
+drm_ttm_helper
+dw_hdmi
+dw_mipi_dsi
+ecc
+ecdh_generic
+fuse
+gf128mul
+ghash_ce
+gpio_rockchip
+gpu_sched
+hantro_vpu
+hci_uart
+i2c_hid
+i2c_hid_of
+industrialio
+industrialio_triggered_buffer
+industrialio_triggered_event
+ip_tables
+kfifo_buf
+libaes
+mc
+mousedev
+nf_tables
+nfnetlink
+panel_simple
+panfrost
+phy_rockchip_inno_usb2
+polyval_ce
+polyval_generic
+rfkill
+rockchip_dfi
+rockchip_ebc
+rockchip_saradc
+rockchipdrm
+sha1_ce
+sha1_generic
+sha256_arm64
+sha2_ce
+snd
+snd_pcm
+snd_pcm_dmaengine
+snd_soc_bt_sco
+snd_soc_core
+snd_soc_dmic
+snd_soc_rk817
+snd_soc_rockchip_i2s_tdm
+snd_soc_rockchip_pdm
+snd_soc_simple_amplifier
+snd_soc_simple_card
+snd_soc_simple_card_utils
+snd_timer
+soundcore
+spi_bitbang
+spi_gpio
+st_accel
+st_accel_i2c
+st_sensors
+st_sensors_i2c
+tps65185_regulator
+ttm
+tun
+uhid
+v4l2_h264
+v4l2_jpeg
+v4l2_mem2mem
+v4l2_vp9
+videobuf2_common
+videobuf2_dma_contig
+videobuf2_memops
+videobuf2_v4l2
+videodev
+wusb3801
+x_tables
+
+
+!!ALSA/HDA dmesg
+!!--------------
+
+
+
+!!Packages installed
+!!--------------------
+
+ii  alsa-ucm-conf                                                   1.2.14-1                            all          ALSA Use Case Manager configuration files
+ii  alsa-utils                                                      1.2.14-1                            arm64        Utilities for configuring and using ALSA
+

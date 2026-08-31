@@ -573,7 +573,13 @@ class UcmVerb:
             if prev and prev['base'] == d['base']:
                 if d['index']:
                     index = int(d['index'])
-                    if prev and index > 1:
+                    if prev['index'] is None:
+                        # The previous device of this base had no index at all
+                        # ("Mic" followed by "Mic2"). That is the same mixing
+                        # the else branch below reports; without this it fell
+                        # through to None + 1 and raised TypeError instead.
+                        self.error(0, 'mixing non-indexed devices with indexed devices is not allowed (device "%s" previous "%s")' % (name, prev['name']))
+                    elif index > 1:
                         if prev['index'] + 1 != index:
                             self.error(0, 'non-continous device index (device "%s" previous "%s")' % (name, prev['name']))
                 else:
